@@ -1,0 +1,47 @@
+.cards{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  transition: 0.25s;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(12px);
+  border-radius:20px;
+  padding:18px;
+  color:white;
+}
+
+.card:hover{
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  top:-50px;
+  right:-50px;
+  width:140px;
+  height:140px;
+  background: rgba(255,255,255,0.08);
+  border-radius:50%;
+  filter: blur(2px);
+}
+
+.card h4{
+  opacity:0.85;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.card p{
+  font-size:30px;
+  font-weight:900;
+}
+

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+
+<body>
+
+  <div class="bg"></div>
+
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <h2>My Admin</h2>
+    </div>
+
+    <div class="right">
+      <button class="btn" id="openModalBtn">+ Add User</button>
+      <div class="profile">A</div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h3>Admin Panel</h3>
+        <p>Biscuit Inventory System</p>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav-item" data-page="users">👤 Users</button>
+        <button class="nav-item" data-page="products">📦 Products</button>
+        <button class="nav-item" data-page="reports">📊 Reports</button>
+        <button class="nav-item" data-page="settings">⚙️ Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>© 2026 My Admin</small>
+      </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="page-head">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Premium overview of your system</p>
+          </div>
+          <p class="date" id="dateText"></p>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+          <div class="hero-left">
+            <h2>Welcome Back, Admin 👋</h2>
+            <p>
+              Track users, manage biscuit products, and view sales reports in one premium dashboard.
+            </p>
+
+            <div class="hero-badges">
+              <span class="badge">📦 Biscuit Inventory</span>
+              <span class="badge">👤 User Management</span>
+              <span class="badge">📊 Sales Reports</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6pZRLWGpA5lcqDmYXqDV7e4zuifv_drC9jw&s"
+
+            />
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards">
+          <div class="card">
+            <h4>Total Users</h4>
+            <p id="totalUsers">0</p>
+          </div>
+
+          <div class="card">
+            <h4>Revenue</h4>
+            <p id="revenue">₹0</p>
+          </div>
+
+          <div class="card">
+            <h4>Orders</h4>
+            <p id="orders">0</p>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="box">
+          <div class="box-head">
+            <h3>Users Data</h3>
+            <input type="text" id="searchInput" placeholder="Search user..." />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- USERS -->
+      <section class="page" id="page-users">
+        <div class="page-head">
+          <div>
+            <h1>Users</h1>
+            <p>Manage your users here</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>All Users</h3>
+            <input type="text" id="userSearch" placeholder="Search users..." />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody id="usersPageTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="page" id="page-products">
+        <div class="page-head">
+          <div>
+            <h1>Products</h1>
+            <p>Final biscuit inventory list</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h3>All Products</h3>
+            <input type="text" id="productSearch" placeholder="Search products..." />
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Brand</th>
+                  <th>Category</th>
+                  <th>MRP</th>
+                  <th>Selling</th>
+                  <th>Profit</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="productsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="page-reports">
+        <div class="page-head">
+          <div>
+            <h1>Reports</h1>
+            <p>Sales & Stock summary</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h4>Best Selling Biscuit</h4>
+            <p id="bestProduct">-</p>
+          </div>
+
+          <div class="card">
+            <h4>Total Products</h4>
+            <p id="totalProducts">0</p>
+          </div>
+
+          <div class="card">
+            <h4>Total Stock</h4>
+            <p id="totalStock">0</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Sales Report</h3>
+          <p style="opacity:0.85; margin-top:8px;">
+            This is your final sales report data (sample).
+          </p>
+
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Sold Units</th>
+                  <th>Revenue</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-head">
+          <div>
+            <h1>Settings</h1>
+            <p>Manage your admin settings</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+
+          <div class="box">
+            <h3>Profile Settings</h3>
+            <p class="muted">Update your personal information</p>
+
+            <form id="profileForm" class="settings-form">
+              <label>Full Name</label>
+              <input type="text" id="profileName" placeholder="Enter name" />
+
+              <label>Email</label>
+              <input type="email" id="profileEmail" placeholder="Enter email" />
+
+              <label>Phone</label>
+              <input type="text" id="profilePhone" placeholder="Enter phone" />
+
+              <button type="submit" class="btn full">Save Profile</button>
+            </form>
+          </div>
+
+          <div class="box">
+            <h3>Change Password</h3>
+            <p class="muted">Change your admin password</p>
+
+            <form id="passwordForm" class="settings-form">
+              <label>Old Password</label>
+              <input type="password" id="oldPass" placeholder="Old password" />
+
+              <label>New Password</label>
+              <input type="password" id="newPass" placeholder="New password" />
+
+              <label>Confirm Password</label>
+              <input type="password" id="confirmPass" placeholder="Confirm password" />
+
+              <button type="submit" class="btn full">Update Password</button>
+            </form>
+          </div>
+
+          <div class="box">
+            <h3>Theme</h3>
+            <p class="muted">Customize your dashboard theme</p>
+
+            <div class="toggle-row">
+              <div>
+                <h4>Dark Mode</h4>
+                <p class="muted">Enable dark theme</p>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" id="themeToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="theme-preview">
+              <div class="mini-card"></div>
+              <div class="mini-card"></div>
+              <div class="mini-card"></div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Notifications</h3>
+            <p class="muted">Control notification preferences</p>
+
+            <div class="toggle-row">
+              <div>
+                <h4>Email Alerts</h4>
+                <p class="muted">Get updates on email</p>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" id="emailAlert" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <h4>SMS Alerts</h4>
+                <p class="muted">Get updates on phone</p>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" id="smsAlert" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <button class="btn full" id="saveNotificationBtn">Save Notifications</button>
+          </div>
+
+        </div>
+
+        <div class="toast" id="toast">Saved Successfully ✅</div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+
+      <div class="modal-head">
+        <h3>Add New User</h3>
+        <button class="close-btn" id="closeModalBtn">✖</button>
+      </div>
+
+      <form id="userForm">
+        <label>Name</label>
+        <input type="text" id="name" required placeholder="Enter full name" />
+
+        <label>Email</label>
+        <input type="email" id="email" required placeholder="Enter email" />
+
+        <label>Phone</label>
+        <input type="text" id="phone" required placeholder="Enter phone" />
+
+        <label>Role</label>
+        <select id="role" required>
+          <option value="">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="Editor">Editor</option>
+          <option value="User">User</option>
+        </select>
+
+        <button type="submit" class="btn full">Save User</button>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
